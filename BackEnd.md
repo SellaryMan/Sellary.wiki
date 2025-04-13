@@ -10,6 +10,7 @@ erDiagram
 # 패키지 구조 
 
 // TODO: 임시용, 확정 후 수정 필요
+```mermaid
 classDiagram
     namespace com.example.app {
         class Application
@@ -39,3 +40,5 @@ classDiagram
         UserRepository --> User
         ProductRepository --> Product
     }
+
+```
