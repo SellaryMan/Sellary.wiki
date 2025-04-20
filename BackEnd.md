@@ -1,30 +1,41 @@
 # ERD
 ```mermaid
 erDiagram
-    ingredient ||--o{ ingredient_shipped_product : "is used in"
-    shipped_product ||--o{ ingredient_shipped_product : "consists of"
-
+    shipped_product ||--o{ shipped_product_exp : "is used in"
+    shipped_product ||--o{ shipped_product_cost : "is used in"
     shipped_product ||--o{ selling_product_shipped_product : "is used in"
     selling_product ||--o{ selling_product_shipped_product : "consists of"
 
-
-    ingredient {
-        long id PK
-        string name
-        long quantity
+    shipped_product_exp {
+        long id PK "not null"
+        TimeStamp exp_date "not null"
+        long quantity "not null"
+        TimeStamp manufacture_date "nullable"
+        long 임박재고_기준일 "nullable"
+        long 출고불가_기준일 "nullable"
     }
 
-    ingredient_shipped_product {
-        long id PK
-        long ingredient_id FK
-        long shipped_product_id FK
+    shipped_product_cost {
+        double unit_purchase_price "nullable"
+        double box_purchase_price "nullable"
+        double pallet_purchase_price "nullable"
+      
+        double unit_selling_price "nullable"
+        double box_selling_price "nullable"
+        double pallet_selling_price "nullable"
     }
 
     shipped_product {
-        long id PK
-        string name
-        long quantity
-    }
+        long id PK "not null"
+        long shipped_product_exp_id FK "nullable"
+        long shipped_product_cost_id FK "nullable"
+        string name "not null"
+        long quantity "not null"
+        String type "not null"
+        String code "not null"
+        String barcode "nullable"
+        String[] keyword "nullable"
+     }
 
     selling_product_shipped_product {
         long id PK
