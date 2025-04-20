@@ -11,8 +11,8 @@ erDiagram
         TimeStamp exp_date "not null"
         long quantity "not null"
         TimeStamp manufacture_date "nullable"
-        long 임박재고_기준일 "nullable"
-        long 출고불가_기준일 "nullable"
+        long low_stock_threshold_day "nullable"
+        long no_shipping_threshold_day "nullable"
     }
 
     shipped_product_cost {
