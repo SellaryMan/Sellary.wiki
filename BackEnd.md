@@ -9,6 +9,7 @@ erDiagram
 
     shipped_product_exp {
         long id PK "not null"
+        long shipped_product_id FK "not null"
         TimeStamp exp_date "nullable"
         long quantity "not null"
         TimeStamp manufacture_date "nullable"
@@ -18,6 +19,7 @@ erDiagram
 
     shipped_product_cost {
         long id PK "not null"
+        long shipped_product_id FK "not null"
         double unit_purchase_price "nullable"
         double box_purchase_price "nullable"
         double pallet_purchase_price "nullable"
@@ -29,6 +31,7 @@ erDiagram
 
     shipped_product_tag {
         long id PK "not null"
+        long shipped_product_id FK "not null"
         string tag "not null"
     }
 
