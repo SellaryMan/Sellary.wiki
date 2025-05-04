@@ -37,9 +37,6 @@ erDiagram
 
     shipped_product {
         long id PK "not null"
-        long shipped_product_exp_id FK "nullable"
-        long shipped_product_cost_id FK "nullable"
-        long shipped_product_tag_id FK "nullable"
         string name "not null"
         String type "not null"
         String code "not null"
