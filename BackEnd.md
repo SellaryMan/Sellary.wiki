@@ -3,12 +3,13 @@
 erDiagram
     shipped_product ||--o{ shipped_product_exp : "is used in"
     shipped_product ||--o{ shipped_product_cost : "is used in"
+    shipped_product ||--o{ shipped_product_tag : "is used in"
     shipped_product ||--o{ selling_product_shipped_product : "is used in"
     selling_product ||--o{ selling_product_shipped_product : "consists of"
 
     shipped_product_exp {
         long id PK "not null"
-        TimeStamp exp_date "not null"
+        TimeStamp exp_date "nullable"
         long quantity "not null"
         TimeStamp manufacture_date "nullable"
         long low_stock_threshold_day "nullable"
@@ -16,6 +17,7 @@ erDiagram
     }
 
     shipped_product_cost {
+        long id PK "not null"
         double unit_purchase_price "nullable"
         double box_purchase_price "nullable"
         double pallet_purchase_price "nullable"
@@ -25,12 +27,17 @@ erDiagram
         double pallet_selling_price "nullable"
     }
 
+    shipped_product_tag {
+        long id PK "not null"
+        string tag "not null"
+    }
+
     shipped_product {
         long id PK "not null"
         long shipped_product_exp_id FK "nullable"
         long shipped_product_cost_id FK "nullable"
+        long shipped_product_tag_id FK "nullable"
         string name "not null"
-        long quantity "not null"
         String type "not null"
         String code "not null"
         String barcode "nullable"
