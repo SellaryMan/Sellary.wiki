@@ -135,4 +135,13 @@ flowchart TB
     class UI,EVENT,DB,EXT external;
 ```
 
+# Java Code 컨벤션
+
+## 예외 케이스
+
+| Exception | Usage Case | Example |
+|-----------|------------|---------|
+| EntityNotFound | DB에 해당 엔티티가 없는 경우 | 사용자 ID로 조회했으나 해당 사용자가 존재하지 않음 |
+| IllegalArgument | 잘못된 입력 (id/code 중복, null 검사 실패 등) | 필수 파라미터가 null로 전달됨 |
+| EmptyResultDataAccessException | DB 업데이트 시, 변경된 값이 없는 경우 | 이미 삭제된 레코드를 업데이트하려고 시도 |
 
