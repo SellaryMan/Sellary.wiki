@@ -1,7 +1,8 @@
 # ERD
 ```mermaid
 erDiagram
-    suppplier ||--o{ shipped_product
+    suppplier ||--o{ shipped_product : "is supply"
+    company ||--o{ shipped_product: "is use"
 
     shipped_product ||--o{ shipped_product_exp : "is used in"
     shipped_product ||--o{ shipped_product_cost : "is used in"
