@@ -5,6 +5,7 @@ erDiagram
     shipped_product ||--o{ shipped_product_cost : "is used in"
     shipped_product ||--o{ shipped_product_tag : "is used in"
     shipped_product ||--o{ selling_product_shipped_product : "is used in"
+
     selling_product ||--o{ selling_product_shipped_product : "consists of"
 
     shipped_product_exp {
