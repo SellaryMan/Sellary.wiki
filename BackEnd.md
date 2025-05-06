@@ -2,10 +2,10 @@
 ```mermaid
 erDiagram
     suppplier ||--o{ supplier_shipped_product : "is supply"
-    supplier_shipped_product ||--o{ shipped_product : "is supply"
+    shipped_product ||--o{ supplier_shipped_product : "is supplied by"
 
     company ||--o{ company_shipped_product: "is use"
-    company_shipped_product ||--o{ shipped_product: "is use"
+    shipped_product ||--o{ company_shipped_product: "is used in"
 
     shipped_product ||--o{ shipped_product_exp : "is used in"
     shipped_product ||--o{ shipped_product_cost : "is used in"
