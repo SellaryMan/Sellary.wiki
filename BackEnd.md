@@ -1,12 +1,36 @@
 # ERD
 ```mermaid
 erDiagram
+    suppplier ||--o{ shipped_product
+
     shipped_product ||--o{ shipped_product_exp : "is used in"
     shipped_product ||--o{ shipped_product_cost : "is used in"
     shipped_product ||--o{ shipped_product_tag : "is used in"
     shipped_product ||--o{ selling_product_shipped_product : "is used in"
 
     selling_product ||--o{ selling_product_shipped_product : "consists of"
+
+    suppplier {
+        long id PK "not null"
+        string name "not null"
+    }
+
+    supplier_shipped_product {
+        long id PK
+        long supplier_id FK
+        long shipped_product_id FK
+    }
+
+    company {
+        long id PK "not null"
+        string name "not null"
+    }
+
+    company_shipped_product {
+        long id PK
+        long company_id FK
+        long shipped_product_id FK
+    }
 
     shipped_product_exp {
         long id PK "not null"
