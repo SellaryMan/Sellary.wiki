@@ -10,9 +10,9 @@ erDiagram
     shipped_product ||--o{ shipped_product_exp : "is used in"
     shipped_product ||--o{ shipped_product_cost : "is used in"
     shipped_product ||--o{ shipped_product_tag : "is used in"
-    shipped_product ||--o{ selling_product_shipped_product : "is used in"
+    shipped_product ||--o{ selling_shipped_product : "is used in"
 
-    selling_product ||--o{ selling_product_shipped_product : "consists of"
+    selling_product ||--o{ selling_shipped_product : "consists of"
 
     suppplier {
         long id PK "not null"
@@ -73,10 +73,11 @@ erDiagram
         String[] keyword "nullable"
      }
 
-    selling_product_shipped_product {
+    selling_shipped_product {
         long id PK
         long shipped_product_id FK
         long selling_product_id FK
+        integer shipped_product_quantity
     }
 
     selling_product {
